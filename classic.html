@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glim: a pocket pet that wants to see your world</title>
+<meta name="description" content="Glim is a tiny pocket pet with a camera. It asks to see one thing a day, reacts, remembers and grows. A prototype in development in Austin, Texas.">
+<meta property="og:title" content="Glim: a pocket pet that wants to see your world">
+<meta property="og:description" content="A tiny pocket pet with a camera. It asks to see one thing a day, reacts, remembers and grows.">
+<meta property="og:image" content="hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='2' width='20' height='28' rx='6' fill='%239ad8c8'/%3E%3Crect x='10' y='6' width='12' height='12' rx='2' fill='%231f2a28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f3efe6; --paper:#faf7f1; --ink:#1f2a28; --muted:#5c6966; --line:#ddd6c8;
+  --mint:#9ad8c8; --mint-deep:#2f7d6b; --honey:#f2c94c; --lilac:#c9bdf2; --coral:#f2735a;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --sans:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(243,239,230,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.word{font:800 26px/1 var(--display);letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.word i{width:14px;height:20px;border-radius:5px;background:var(--mint);box-shadow:inset 0 -3px 0 #6fb8a6;display:block}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-size:15px;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.pill{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ink);border-radius:99px;padding:7px 11px;white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:48px 0 40px}
+.hero h1{font:800 clamp(44px,6.4vw,86px)/.96 var(--display);letter-spacing:-.035em;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--mint-deep)}
+.hero p.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:30em;margin:0 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px/1 var(--sans);padding:15px 22px;border-radius:99px;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--cream)}
+.btn:hover{transform:translateY(-1px)}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:28px}
+.hero .bubble{position:absolute;left:-14px;bottom:44px;background:var(--paper);border:1.5px solid var(--ink);border-radius:18px 18px 18px 4px;padding:12px 16px;font:500 15px/1.35 var(--sans);box-shadow:4px 4px 0 var(--ink);max-width:220px}
+
+/* sections */
+section{padding:84px 0}
+.kicker{margin:0 0 14px}
+h2{font:800 clamp(34px,4.4vw,56px)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 18px}
+.intro{font-size:19px;color:var(--muted);max-width:36em;margin:0 0 44px}
+
+/* show and tell strip */
+.screens{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.screen{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 18px 22px}
+.screen .lcd{background:#191822;border-radius:14px;padding:7px;box-shadow:0 0 0 5px var(--mint) inset,0 0 0 6px #6fb8a6 inset}
+.screen .lcd img{width:100%;image-rendering:pixelated;border-radius:8px;aspect-ratio:135/240}
+.screen b{display:block;font:700 22px/1.15 var(--display);margin:18px 0 6px;letter-spacing:-.01em}
+.screen span{color:var(--muted);font-size:15px;line-height:1.5}
+.step{font:500 12px/1 var(--mono);color:var(--mint-deep)}
+
+/* gallery */
+.dark{background:var(--ink);color:var(--cream)}
+.dark .mono,.dark .intro{color:#a9b5b1}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:22px}
+.shot{margin:0;border-radius:24px;overflow:hidden;background:#e9efe9;position:relative}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot figcaption{position:absolute;left:16px;bottom:14px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;background:rgba(250,247,241,.9);color:var(--ink);padding:8px 10px;border-radius:99px}
+.shot.wide{background:#eceef2}
+
+/* colours */
+.colours img{border-radius:28px;background:#f4f1ea}
+.swatches{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:500}
+.sw i{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(0,0,0,.15)}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card h3{font:700 24px/1.15 var(--display);margin:10px 0 10px;letter-spacing:-.015em}
+.card p{margin:0;color:var(--muted)}
+.stages{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stages span{font:500 13px/1 var(--mono);padding:8px 10px;border-radius:99px;background:var(--cream);border:1px solid var(--line)}
+
+/* specs */
+.specs{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.specs dl{display:grid;grid-template-columns:auto 1fr;margin:0;border-top:1px solid var(--line)}
+.specs dt,.specs dd{padding:16px 0;border-bottom:1px solid var(--line);margin:0}
+.specs dt{font:500 13px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-right:28px}
+.specs dd{font-weight:500}
+
+/* status */
+.status{background:var(--mint);border-radius:32px;padding:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.status h2{margin-bottom:12px}
+.status p{margin:0;font-size:18px;color:#21423b}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.timeline li{display:flex;gap:14px;align-items:baseline;font-weight:500}
+.timeline li .mono{color:#21423b;min-width:84px}
+.timeline li.done{opacity:.6;text-decoration:line-through}
+
+footer{padding:44px 0 60px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  .hero .bubble{left:12px}
+  .screens{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:1fr 1fr}
+  .shot.wide{grid-column:1 / -1}
+  .how,.specs,.status{grid-template-columns:1fr}
+  .status{padding:36px 28px}
+  section{padding:64px 0}
+}
+@media (max-width:520px){ .screens{gap:14px} .screen{padding:12px 12px 16px} .screen b{font-size:19px} .wrap{padding:0 20px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn:hover{transform:none} }
+
+/* size */
+.size{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.size svg{width:100%;height:auto;display:block}
+.size .big{font:800 clamp(40px,5vw,64px)/1 var(--display);letter-spacing:-.03em;margin:6px 0 10px}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+.facts div b{display:block;font:700 22px/1.1 var(--display)} .facts div span{font-size:14px;color:var(--muted)}
+/* features */
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.feat{background:var(--paper);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.feat .media{background:#e9efe9;display:flex;align-items:center;justify-content:center;padding:16px;gap:10px}
+.feat .media img{max-height:300px;width:auto}
+.feat .media .lcdmini{width:42%;background:#191822;border-radius:12px;padding:5px}
+.feat .media .lcdmini img{width:100%;image-rendering:pixelated;border-radius:7px}
+.feat .txt{padding:26px}
+.feat h3{font:700 26px/1.1 var(--display);margin:10px 0 10px;letter-spacing:-.015em}
+.feat p{margin:0;color:var(--muted)}
+.tag{display:inline-block;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-radius:99px;background:var(--mint);color:#21423b}
+.tag.soon{background:#f2d27a;color:#5a4410}
+.share{background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.12);width:78%;padding:12px;font-size:13px;line-height:1.35}
+.share .hdr{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.share .hdr i{width:22px;height:22px;border-radius:50%;background:var(--mint);display:block}
+.share img{width:100%;border-radius:10px;image-rendering:pixelated;aspect-ratio:135/120;object-fit:cover;object-position:top}
+.share p{margin:8px 0 0;color:var(--ink)}
+/* characters */
+.chars{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.char .lcd{background:#191822;border-radius:14px;padding:6px}
+.char .lcd img{width:100%;image-rendering:pixelated;border-radius:8px;aspect-ratio:135/240}
+.char b{display:block;font:700 20px/1.1 var(--display);margin:12px 0 4px}
+.char span{font-size:14px;color:var(--muted);line-height:1.45;display:block}
+/* colours */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cols figure{margin:0}
+.cols img{border-radius:22px;background:#f3efe6}
+.cols figcaption{margin-top:10px;font-size:15px}
+.cols figcaption b{font-family:var(--display);font-size:18px}
+/* demo */
+.demo{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start}
+.dev{width:300px;aspect-ratio:33/64;background:var(--mint);border-radius:64px/66px;position:relative;box-shadow:inset 0 -6px 0 #6fb8a6,0 20px 40px -18px rgba(0,0,0,.35)}
+.dev .bz{position:absolute;left:25.9%;top:15.2%;width:48.2%;background:#191822;border-radius:14px;padding:5px;box-shadow:0 0 0 4px #6fb8a6}
+.dev canvas{display:block;width:100%;aspect-ratio:135/240;border-radius:9px;image-rendering:pixelated;background:#faf6ee}
+.dev .ka{position:absolute;left:33%;top:66%;width:34%;height:9%;border-radius:99px;border:0;background:#25232f;color:#eee;font:600 18px var(--mono);cursor:pointer;box-shadow:0 4px 0 #0e0d14}
+.dev .ka:active,.dev .ka.down{transform:translateY(3px);box-shadow:0 1px 0 #0e0d14}
+.dev .kb{position:absolute;right:-12px;top:50%;width:14px;height:13%;border:0;border-radius:0 6px 6px 0;background:#25232f;cursor:pointer}
+.dev .kb:active{right:-9px}
+.dev .lb{position:absolute;right:-34px;top:54%;font:600 14px var(--mono);color:var(--muted)}
+.dev .wm{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:800 28px var(--display);color:#1f5a4e;opacity:.75}
+.panel{display:grid;gap:18px;min-width:0}
+.demo > *{min-width:0} .panel .card{min-width:0} .panel .row{flex-wrap:wrap}
+@media (max-width:860px){.demo{grid-template-columns:minmax(0,1fr)} .demo .dev{justify-self:center}}
+.panel .card{padding:22px}
+.panel h3{font:700 20px/1.1 var(--display);margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:500 15px var(--sans);padding:10px 14px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;color:var(--ink)}
+.chip.solid{background:var(--ink);color:var(--cream)}
+.chip:disabled{opacity:.4;cursor:default}
+.panel form{display:flex;gap:10px}
+.panel input[type=text]{flex:1;font:16px var(--sans);padding:11px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;min-width:0}
+.small{font-size:14px;color:var(--muted);margin:10px 0 0}
+@media (max-width:900px){
+  .size,.feats,.demo{grid-template-columns:1fr} .feat{grid-template-columns:1fr} .chars{grid-template-columns:repeat(3,1fr)} .cols{grid-template-columns:repeat(2,1fr)}
+  .dev{margin:0 auto;width:260px}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="word" href="#top"><i></i>glim</a>
+  <ul><li><a href="#how">How it works</a></li><li><a href="#characters">Characters</a></li><li><a href="#colours">Colours</a></li><li><a href="#try">Try it</a></li><li><a href="#specs">Inside</a></li></ul>
+  <span class="pill">Prototype</span>
+</div></nav>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <p class="mono kicker">A pocket pet with a camera</p>
+    <h1>A tiny pet that wants to <em>see your world.</em></h1>
+    <p class="lead">Talk to it. Show it things. Ask it what it sees. Glim asks to see one thing a day, remembers everything you share, and grows into a character all its own.</p>
+    <div class="cta"><a class="btn solid" href="#try">Try it in your browser</a><a class="btn" href="#how">See how it works</a></div>
+  </div>
+  <figure>
+    <img src="hero.webp" width="1200" height="1200" alt="Glim in mint: a small rounded handheld with a colour screen showing a pixel pet and one large button" fetchpriority="high">
+    <div class="bubble" aria-hidden="true">Red! Like a giant berry. I love it.</div>
+  </figure>
+</div>
+
+<section style="padding-top:24px">
+  <div class="wrap size">
+    <div>
+      <p class="mono kicker">How small</p>
+      <p class="big">64 × 33 × 26 mm</p>
+      <p class="intro" style="margin-bottom:0">About as long as an AirPods Pro case, but narrower and a little thicker. It clips to your keys or bag with the loop on top.</p>
+      <div class="facts">
+        <div><b>2.5 × 1.3 in</b><span>front, about 1 in deep</span></div>
+        <div><b>about 40 g</b><span>estimate, with battery</span></div>
+        <div><b>1.14 in</b><span>colour screen</span></div>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <svg viewBox="0 0 226 92" role="img" aria-label="To scale: Glim's front, 33 by 64 millimetres, beside an AirPods Pro 2 case, 60.6 by 45.2 millimetres, and a credit card, 85.6 by 54 millimetres">
+        <g font-family="IBM Plex Mono, monospace" font-size="4.2" fill="#5c6966" text-anchor="middle">
+          <rect x="6" y="8" width="33" height="64" rx="7" fill="#9ad8c8"/><rect x="14.5" y="17.7" width="16" height="27.5" rx="2" fill="#1f2a28"/><rect x="16" y="19" width="13" height="25" rx="1" fill="#faf6ee"/>
+          <rect x="17" y="49" width="11" height="6" rx="3" fill="#25232f"/><circle cx="12" cy="6" r="2.6" fill="none" stroke="#6fb8a6" stroke-width="1"/>
+          <text x="22.5" y="82">Glim</text>
+          <rect x="52" y="26.8" width="60.6" height="45.2" rx="13" fill="#ffffff" stroke="#ddd6c8"/><text x="82.3" y="82">AirPods Pro 2 case</text>
+          <rect x="126" y="18" width="85.6" height="54" rx="3.2" fill="#e9e3d6" stroke="#ddd6c8"/><text x="168.8" y="82">credit card</text>
+        </g>
+      </svg>
+      <figcaption class="small">Drawn to scale, front view. Case size from Apple's published specs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how" style="padding-top:40px">
+  <div class="wrap">
+    <p class="mono kicker">Show and tell</p>
+    <h2>One small thing a day.</h2>
+    <p class="intro">Each morning Glim asks to see something: something red, something older than you, something soft. Every screen on this page is drawn by Glim's real firmware.</p>
+    <div class="screens">
+      <div class="screen"><div class="lcd"><img src="s_prompt.png" width="135" height="240" alt="Glim's screen: Morning! Show me something older than you!"></div><span class="step">01</span><b>It asks.</b><span>A new prompt every morning. Answer days in a row to build a streak.</span></div>
+      <div class="screen"><div class="lcd"><img src="s_photo.png" width="135" height="240" alt="Glim's screen showing a photo of a red apple and the reply: An apple! Red and round. Is it for me?"></div><span class="step">02</span><b>You show it.</b><span>Point the camera on the back and take a photo. Glim decides if it counts and tells you what it thinks.</span></div>
+      <div class="screen"><div class="lcd"><img src="s_chat.png" width="135" height="240" alt="Glim's screen replying: Tea! I will remember that. Hot or iced?"></div><span class="step">03</span><b>It remembers.</b><span>Your name, your favourite things, everything you've shown it. It brings them up later.</span></div>
+      <div class="screen"><div class="lcd"><img src="s_menu.png" width="135" height="240" alt="Glim's menu screen with icons for feed, play, show, sleep, talk, diary and album"></div><span class="step">04</span><b>You care for it.</b><span>Feed it, play the hand game, put it to bed, read its diary.</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="feats">
+      <div class="feat"><div class="media"><img src="talk.webp" width="760" height="976" alt="Glim's screen showing Listening, let go of B when you're done" loading="lazy"></div>
+        <div class="txt"><span class="tag">Talk</span><h3>Hold B and just ask.</h3><p>Hold the side button, say anything, let go. Glim answers on its screen, in its own personality, and chirps through its little speaker. Tell it to remember something and it will.</p></div></div>
+      <div class="feat"><div class="media"><img src="ask.webp" width="760" height="976" alt="Glim showing a photo of an apple with its reply" loading="lazy"></div>
+        <div class="txt"><span class="tag">See</span><h3>Show it anything. Ask about it.</h3><p>Snap a photo with the camera on the back and Glim reacts to it. Ask "what is this?" or "is this ripe?" and it answers about what it saw, not just the daily prompt.</p></div></div>
+      <div class="feat"><div class="media"><div class="lcdmini"><img src="s_album.png" width="135" height="240" alt="Glim's album: a photo of a red apple, day 14, something red" loading="lazy"></div><div class="lcdmini"><img src="s_diary.png" width="135" height="240" alt="Glim's diary: Ate 1 berry. My person showed me a houseplant. Best thing all day." loading="lazy"></div></div>
+        <div class="txt"><span class="tag">Remember</span><h3>Look back at everything you shared.</h3><p>The album keeps a tiny copy of every photo you showed it, with the day and the prompt. Each night Glim writes a line in its diary. Its memories go into every reply.</p></div></div>
+      <div class="feat"><div class="media"><div class="share"><div class="hdr"><i></i>Pip asked: show me something red</div><img src="s_photo.png" alt="The photo of a red apple from Glim's screen"><p><b>Pip:</b> An apple! Red and round. Is it for me?</p></div></div>
+        <div class="txt"><span class="tag soon">Planned</span><h3>Share its prompts with friends.</h3><p>Glim's daily ask and your answer become a card you can post to Instagram or send to friends. Friends answer the same prompt for their own Glims, and every Glim remembers what it was shown.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="characters">
+  <div class="wrap">
+    <p class="mono kicker">Characters</p>
+    <h2>Every Glim hatches different.</h2>
+    <p class="intro">Each one hatches with its own name, look, favourite thing and personality. The personality changes how it talks, and even how fast it gets hungry, sleepy or bored.</p>
+    <div class="chars">
+      <div class="char"><div class="lcd"><img src="s_p0.png" width="135" height="240" alt="A teal Sunny Glim saying: Yay, you're back! Best day ever." loading="lazy"></div><b>Sunny</b><span>Cheerful, silly, delighted by everything. Loves puns.</span></div>
+      <div class="char"><div class="lcd"><img src="s_p1.png" width="135" height="240" alt="A coral Gremlin Glim saying: Fine. I'll sleep. But I'm not tired." loading="lazy"></div><b>Gremlin</b><span>Cheeky and dramatic. Always hungry. Secretly adores you.</span></div>
+      <div class="char"><div class="lcd"><img src="s_p2.png" width="135" height="240" alt="A pale Sage Glim saying: Welcome back. What did you notice today?" loading="lazy"></div><b>Sage</b><span>Calm and curious. Asks thoughtful questions.</span></div>
+      <div class="char"><div class="lcd"><img src="s_p3.png" width="135" height="240" alt="A lilac Dozy Glim saying: Mmm... hi... I was napping." loading="lazy"></div><b>Dozy</b><span>Soft and sleepy. Tires quickly, loves a nap.</span></div>
+      <div class="char"><div class="lcd"><img src="s_p4.png" width="135" height="240" alt="A green Scout Glim saying: Where did you go? Take me next time!" loading="lazy"></div><b>Scout</b><span>Bold explorer. Gets bored fast, wants to see the world.</span></div>
+      <div class="char"><div class="lcd"><img src="s_p5.png" width="135" height="240" alt="A blue Poet Glim saying: A berry round and red, now in my tummy instead." loading="lazy"></div><b>Poet</b><span>Dreamy and gentle. Sometimes speaks in tiny rhymes.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="colours" style="padding-top:20px">
+  <div class="wrap">
+    <p class="mono kicker">Colours</p>
+    <h2>Four shells. Endless pets.</h2>
+    <p class="intro">Pick a shell colour. The pet inside rolls its own colours, body, head, eyes and markings, so no two are alike.</p>
+    <div class="cols">
+      <figure><img src="col_mint.webp" width="700" height="893" alt="Glim in a mint shell with a teal Sunny pet saying: Yay, you're back! Best day ever." loading="lazy"><figcaption><b>Mint</b> · with a Sunny pet</figcaption></figure>
+      <figure><img src="col_honey.webp" width="700" height="892" alt="Glim in a honey shell with a coral Gremlin pet" loading="lazy"><figcaption><b>Honey</b> · with a Gremlin</figcaption></figure>
+      <figure><img src="col_lilac.webp" width="700" height="892" alt="Glim in a lilac shell with a blue Poet pet" loading="lazy"><figcaption><b>Lilac</b> · with a Poet</figcaption></figure>
+      <figure><img src="col_graphite.webp" width="700" height="893" alt="Glim in a graphite shell with a green Scout pet" loading="lazy"><figcaption><b>Graphite</b> · with a Scout</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="photos">
+  <div class="wrap">
+    <p class="mono kicker">Photos</p>
+    <h2>Small enough to forget it's there.</h2>
+    <p class="intro">A camera and light on the back, a speaker grille, a loop for your keys. Two buttons and a power switch. No touchscreen, no apps to open.</p>
+    <div class="gallery">
+      <figure class="shot"><img src="back.webp" width="800" height="1016" alt="The back of Glim: a round camera lens near the top, a small light, and a speaker grille" loading="lazy"><figcaption>Camera and speaker</figcaption></figure>
+      <figure class="shot"><img src="left.webp" width="800" height="1036" alt="Glim from the left side, showing its depth and the slide power switch" loading="lazy"><figcaption>Power switch</figcaption></figure>
+      <figure class="shot wide"><img src="exploded.webp" width="991" height="948" alt="An exploded view of Glim: front shell, screen, battery, main board with camera, speaker and back shell" loading="lazy"><figcaption>What's inside</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <p class="mono kicker">Try it</p>
+    <h2>Meet a Glim right here.</h2>
+    <p class="intro">This earlier Glim firmware is compiled for your browser. The new Pebble bench build is separate. In this demo its brain stays offline: it uses its built-in lines, and the buttons stand in for the camera.</p>
+    <div class="demo">
+      <div class="dev" id="dev">
+        <div class="bz"><canvas id="demo-lcd" width="135" height="240" aria-label="Glim's screen"></canvas></div>
+        <button class="ka" id="d-a" aria-label="Button A: menu and select">A</button>
+        <button class="kb" id="d-b" aria-label="Button B: talk and next"></button><span class="lb" aria-hidden="true">B</span>
+        <div class="wm" aria-hidden="true">glim</div>
+      </div>
+      <div class="panel">
+        <div class="card"><h3 id="d-char">Hatching...</h3><p class="small" id="d-desc" style="margin-top:0"></p>
+          <div class="row" style="margin-top:12px"><button class="chip" id="d-hatch">Hatch a new Glim</button><label class="small" style="margin:0;align-self:center"><input type="checkbox" id="d-sound"> Sounds</label></div></div>
+        <div class="card"><h3 id="d-quest">Today's prompt</h3><p class="small" style="margin-top:0">Point the camera at:</p><div class="row" id="d-opts"></div></div>
+        <div class="card"><h3>Say something</h3>
+          <form id="d-say"><input type="text" id="d-msg" maxlength="140" placeholder="my name is Sam" autocomplete="off"><button class="chip solid">Say</button></form>
+          <div class="row" style="margin-top:12px"><button class="chip" id="d-clap">Clap</button><button class="chip" id="d-peek">Cover the lens</button></div>
+          <p class="small">A opens the menu and selects. B opens talk and moves to the next choice. Keys: A, B, C to clap, P for peekaboo. Try <em>remember that I like tea</em>, then <em>what do you remember?</em></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="mono kicker">The game</p>
+    <h2>Kind, not needy.</h2>
+    <p class="intro">Glim rewards you for showing up and forgives you when you don't. It never dies and never guilt-trips.</p>
+    <div class="how">
+      <div class="card"><span class="step">Streaks</span><h3>One miss a week is free.</h3><p>Answer prompts on consecutive days to build a streak. Life happens, so one missed day each week is forgiven.</p></div>
+      <div class="card"><span class="step">Growth</span><h3>It grows with what you share.</h3><p>Every prompt you meet and every game you play adds up. Show it its favourite kind of thing for a bonus.</p><div class="stages"><span>Spark</span><span>Sprout</span><span>Glim</span><span>Elder</span></div></div>
+      <div class="card"><span class="step">Play</span><h3>Clap. Peekaboo.</h3><p>Clap near it and it bounces. Cover its camera and it plays peekaboo. No taps, no app, just the thing in your hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap specs">
+    <div>
+      <p class="mono kicker">Inside</p>
+      <h2>Real parts, made to fit a pocket.</h2>
+      <p class="intro" style="margin-bottom:0">Glim runs on a thumb-sized ESP32-S3 board with its own camera and microphone. The thinking happens in the cloud, reached over Wi-Fi or your phone, so the hardware stays small and the battery lasts. When there's no signal it still plays, with lines of its own.</p>
+    </div>
+    <dl>
+      <dt>Size</dt><dd>64 × 33 × 26 mm, about 40 g (estimate)</dd>
+      <dt>Screen</dt><dd>1.14 in colour, 240 × 135 pixels</dd>
+      <dt>Sees and hears</dt><dd>Camera on the back, built-in microphone</dd>
+      <dt>Talks</dt><dd>Small speaker with its own amplifier</dd>
+      <dt>Connects</dt><dd>Wi-Fi, or Bluetooth through your phone</dd>
+      <dt>Battery</dt><dd>500 mAh, charges over USB-C, sleeps when idle</dd>
+      <dt>Controls</dt><dd>Two buttons and a slide power switch</dd>
+    </dl>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="status">
+      <div>
+        <p class="mono kicker" style="color:#21423b">Where it's at</p>
+        <h2>Glim is a prototype.</h2>
+        <p>It isn't for sale. The firmware runs, in the demo above. The parts are ordered, and the first hand-built units come together in early 2027, then go into a few friends' pockets for two weeks of real use.</p>
+      </div>
+      <ol class="timeline">
+        <li class="done"><span class="mono">Dec 2026</span>Design, firmware, parts ordered</li>
+        <li><span class="mono">Feb 2027</span>Boards arrive, breadboard build</li>
+        <li><span class="mono">Spring</span>Printed shell, two weeks with friends</li>
+        <li><span class="mono">Later</span>Phone app and sharing</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>glim</b> · Made in Austin, Texas</span>
+  <span>Product images are renders of the prototype design. Screens are drawn by Glim's firmware.</span>
+</div></footer>
+
+<script src="firmware.js"></script>
+<script>
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* the demo: Glim's real firmware, with an offline brain. The page plays the hardware. */
+(async () => {
+  const cv = document.getElementById('demo-lcd'), g = cv.getContext('2d'), $ = id => document.getElementById(id);
+  const store = {get(k){ try { return localStorage.getItem('glim-demo-' + k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem('glim-demo-' + k, v); return true; } catch (e) { return false; } }};
+  let fw = null, audio = null;
+  const chirp = id => {
+    if (!$('d-sound').checked) return;
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    const N = {1:[[1800,18]], 2:[[880,70],[1175,70],[1568,110]], 3:[[520,60],[0,40],[520,60],[0,40],[660,80]], 4:[[2400,25],[0,30],[1600,40]], 5:[[660,110],[494,160]], 6:[[784,90],[988,90],[1319,160]], 7:[[523,90],[659,90],[784,90],[1047,220]], 8:[[440,120],[0,60],[440,120]]}[id];
+    if (!N) return; let t = audio.currentTime + .01;
+    for (const [hz, ms] of N){ if (hz){ const o = audio.createOscillator(), v = audio.createGain(); o.frequency.value = hz; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.05, t + .01); v.gain.linearRampToValueAtTime(0, t + ms/1000); o.connect(v).connect(audio.destination); o.start(t); o.stop(t + ms/1000 + .02); } t += ms/1000; }
+  };
+  const board = {
+    online: () => true, battery: () => 86, usb: () => false, epoch: () => 0,
+    backlight: v => { cv.style.filter = v >= 255 ? '' : v > 0 ? 'brightness(.45)' : 'brightness(0)'; },
+    led() {}, sound: chirp, speak() {},
+    present: (fb, w, h) => { const img = g.createImageData(w, h), d = img.data;
+      for (let i = 0; i < w*h; i++){ const c = fb[i]; d[i*4] = (c >> 11) * 255 / 31; d[i*4+1] = ((c >> 5) & 63) * 255 / 63; d[i*4+2] = (c & 31) * 255 / 31; d[i*4+3] = 255; } g.putImageData(img, 0, 0); },
+    askChat: id => setTimeout(() => fw && fw.reply(id, ''), 700),     // offline brain: the firmware answers with its own lines
+    askSee: id => fw.seen(id, false, false, '', ''),
+    camera: () => { $('d-quest').scrollIntoView({block:'nearest', behavior:'smooth'}); return 2; },
+    save: (name, bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); return store.set(name, btoa(s)); },
+    load: name => { const s = store.get(name); if (!s) return null; try { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; } catch (e) { return null; } },
+  };
+  try {
+    const bytes = await (await fetch('glim.wasm')).arrayBuffer();
+    fw = await loadGlimFirmware(bytes, board);
+  } catch (e) { $('d-char').textContent = 'The demo could not start in this browser.'; return; }
+  const first = !board.load('pet');
+  fw.begin(); fw.setSleep(false); if (first) fw.grow();
+  const press = k => fw.press(k), cap = t => t[0].toUpperCase() + t.slice(1), esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('d-a').addEventListener('click', () => press('a')); $('d-b').addEventListener('click', () => press('b'));
+  $('d-clap').addEventListener('click', () => press('clap')); $('d-peek').addEventListener('click', () => press('peek'));
+  $('d-hatch').addEventListener('click', () => { fw.newCharacter(); fw.say('Hello! I just hatched.'); });
+  $('d-say').addEventListener('submit', e => { e.preventDefault(); const t = $('d-msg').value.trim(); if (t) fw.heard(t); $('d-msg').value = ''; });
+  $('d-opts').addEventListener('click', e => { const o = e.target.dataset ? e.target.dataset.opt : null; if (o == null) return; if (o === 'swap') fw.swap(); else if (o === 'day') fw.nextDay(); else fw.preset(+o); });
+  window.addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea, select, button') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = {a:'a', A:'a', b:'b', B:'b', c:'clap', C:'clap', p:'peek', P:'peek'}[e.key]; if (!k) return;
+    const r = $('dev').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // only while the demo is on screen
+    e.preventDefault(); press(k); if (k === 'a'){ $('d-a').classList.add('down'); setTimeout(() => $('d-a').classList.remove('down'), 110); }
+  });
+  let lastQ = '', lastC = '';
+  const panel = () => {
+    const s = fw.state();
+    const c = `${s.name}|${s.personaName}|${s.favorite}`;
+    if (c !== lastC){ lastC = c; $('d-char').textContent = `${s.name} the ${s.personaName}`; $('d-desc').textContent = `${cap(s.personaDesc)}. Favourite thing to see: ${s.favorite}.`; }
+    const q = JSON.stringify([s.quest, s.day, s.streak]);
+    if (q !== lastQ){ lastQ = q;
+      $('d-quest').textContent = s.quest.done ? `Day ${s.day} done · streak ${s.streak}` : `Day ${s.day}: show me ${s.quest.ask}`;
+      $('d-opts').innerHTML = (s.quest.done ? '' : s.quest.opts.map(o => `<button class="chip" data-opt="${o.k}">${esc(cap(o.label))}</button>`).join('')
+        + `<button class="chip" data-opt="swap"${s.quest.swapped ? ' disabled' : ''}>Swap prompt</button>`) + '<button class="chip solid" data-opt="day">Next day</button>';
+    }
+  };
+  let prev = performance.now(), lastPanel = 0, visible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe($('dev'));
+  const frame = now => {
+    const ms = Math.max(0, Math.min(500, now - prev)); prev = now;
+    fw.update(ms); if (visible) fw.render();
+    if (now - lastPanel > 300){ lastPanel = now; panel(); }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>
