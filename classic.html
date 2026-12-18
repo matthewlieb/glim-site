@@ -159,15 +159,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 .cols figcaption b{font-family:var(--display);font-size:18px}
 /* demo */
 .demo{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start}
-.dev{width:300px;aspect-ratio:33/64;background:var(--mint);border-radius:64px/66px;position:relative;box-shadow:inset 0 -6px 0 #6fb8a6,0 20px 40px -18px rgba(0,0,0,.35)}
-.dev .bz{position:absolute;left:25.9%;top:15.2%;width:48.2%;background:#191822;border-radius:14px;padding:5px;box-shadow:0 0 0 4px #6fb8a6}
-.dev canvas{display:block;width:100%;aspect-ratio:135/240;border-radius:9px;image-rendering:pixelated;background:#faf6ee}
-.dev .ka{position:absolute;left:33%;top:66%;width:34%;height:9%;border-radius:99px;border:0;background:#25232f;color:#eee;font:600 18px var(--mono);cursor:pointer;box-shadow:0 4px 0 #0e0d14}
-.dev .ka:active,.dev .ka.down{transform:translateY(3px);box-shadow:0 1px 0 #0e0d14}
-.dev .kb{position:absolute;right:-12px;top:50%;width:14px;height:13%;border:0;border-radius:0 6px 6px 0;background:#25232f;cursor:pointer}
-.dev .kb:active{right:-9px}
-.dev .lb{position:absolute;right:-34px;top:54%;font:600 14px var(--mono);color:var(--muted)}
-.dev .wm{position:absolute;left:0;right:0;bottom:6%;text-align:center;font:800 28px var(--display);color:#1f5a4e;opacity:.75}
+.dev{width:300px;aspect-ratio:48/62;background:var(--mint) radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);border-radius:27%/21%;position:relative;margin-top:22px;box-shadow:inset 0 -7px 0 #6fb8a6,inset 0 4px 0 rgba(255,255,255,.35),0 20px 40px -18px rgba(0,0,0,.35)}
+.dev .bz{position:absolute;left:28.1%;top:9.2%;width:43.75%;box-sizing:border-box;background:#f6efdf;border-radius:18px;padding:6.35%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.07),0 2px 0 rgba(0,0,0,.12)}
+.dev canvas{display:block;width:100%;aspect-ratio:135/240;border-radius:7px;image-rendering:pixelated;background:#faf6ee;box-shadow:0 0 0 2px #191822}
+.dev .ka{position:absolute;left:37.5%;top:64.5%;width:25%;aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#fbe08a,#efc24a 60%,#d9a832);color:#7a5608;font:600 18px var(--mono);cursor:pointer;box-shadow:0 4px 0 #b68a1f}
+.dev .ka:active,.dev .ka.down{transform:translateY(3px);box-shadow:0 1px 0 #b68a1f}
+.dev .kb{position:absolute;left:49%;top:-14px;width:18.75%;height:14px;border:0;border-radius:6px 6px 0 0;background:#25232f;cursor:pointer;box-shadow:0 -3px 0 #0e0d14}
+.dev .kb:active,.dev .kb.down{top:-11px}
+.dev .lb{position:absolute;left:71%;top:-30px;font:600 14px var(--mono);color:var(--muted)}
+.dev .wm{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:800 22px var(--display);color:#1f5a4e;opacity:.6}
 .panel{display:grid;gap:18px;min-width:0}
 .demo > *{min-width:0} .panel .card{min-width:0} .panel .row{flex-wrap:wrap}
 @media (max-width:860px){.demo{grid-template-columns:minmax(0,1fr)} .demo .dev{justify-self:center}}
@@ -310,12 +310,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
   <div class="wrap">
     <p class="mono kicker">Try it</p>
     <h2>Meet a Glim right here.</h2>
-    <p class="intro">This earlier Glim firmware is compiled for your browser. The new Pebble bench build is separate. In this demo its brain stays offline: it uses its built-in lines, and the buttons stand in for the camera.</p>
+    <p class="intro">This is Glim&rsquo;s real firmware, the same code that runs on the device, compiled for your browser and shown in the Rev 4 shell. In this demo its brain stays offline: it uses its built-in lines, and the buttons stand in for the camera.</p>
     <div class="demo">
       <div class="dev" id="dev">
         <div class="bz"><canvas id="demo-lcd" width="135" height="240" aria-label="Glim's screen"></canvas></div>
         <button class="ka" id="d-a" aria-label="Button A: menu and select">A</button>
-        <button class="kb" id="d-b" aria-label="Button B: talk and next"></button><span class="lb" aria-hidden="true">B</span>
+        <button class="kb" id="d-b" aria-label="Top button B: shutter, talk and next"></button><span class="lb" aria-hidden="true">B</span>
         <div class="wm" aria-hidden="true">glim</div>
       </div>
       <div class="panel">
@@ -438,8 +438,8 @@ window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   let lastQ = '', lastC = '';
   const panel = () => {
     const s = fw.state();
-    const c = `${s.name}|${s.personaName}|${s.favorite}`;
-    if (c !== lastC){ lastC = c; $('d-char').textContent = `${s.name} the ${s.personaName}`; $('d-desc').textContent = `${cap(s.personaDesc)}. Favourite thing to see: ${s.favorite}.`; }
+    const c = `${s.name}|${s.personaName}|${s.favorite}|${s.traits}|${(s.friends||[]).map(f=>f.name).join()}`;
+    if (c !== lastC){ lastC = c; $('d-char').textContent = `${s.name} the ${s.personaName}`; $('d-desc').textContent = `${cap(s.personaDesc)}; also ${s.traits}. Favourite thing to see: ${s.favorite}.` + (s.friends && s.friends.length ? ` Friends: ${s.friends.map(f => f.name).join(', ')}.` : ''); }
     const q = JSON.stringify([s.quest, s.day, s.streak]);
     if (q !== lastQ){ lastQ = q;
       $('d-quest').textContent = s.quest.done ? `Day ${s.day} done · streak ${s.streak}` : `Day ${s.day}: show me ${s.quest.ask}`;
