@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name=robots content=noindex>
+<title>Glim · Waitlist dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#193a33;font:16px/1.5 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:4vh 20px}header,.line,.numbers{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d6dbd4;padding-bottom:18px}header a{font-size:34px;font-weight:900;letter-spacing:-2px;text-decoration:none;color:#193a33}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;line-height:1.1;margin:42px 0 18px}h2{font-size:21px;letter-spacing:-.5px;margin:0 0 14px}section,form{background:white;padding:clamp(16px,4vw,32px);border-radius:24px;border:1px solid #e2e1d9;margin:18px 0}button,input{font:inherit;padding:11px 17px;border:1px solid #b9c7bf;border-radius:24px;color:inherit;background:white}button{cursor:pointer;font-weight:650;font-size:14px}button:disabled{opacity:.6;cursor:wait}input{width:100%;margin:8px 0 16px}.primary{background:#193a33;color:white;border:1px solid #193a33}small,p{font-size:14px;color:#50645c}#problem{color:#a03220}.numbers{gap:16px;background:#c8eddb}.numbers div{flex:1;min-width:130px}.numbers b{display:block;font-size:44px;letter-spacing:-2px;line-height:1.2}.track{height:16px;background:#f3f3ee;border-radius:12px;margin:9px 0 23px;overflow:hidden}.track i{display:block;height:100%;border-radius:12px}.right{font-variant-numeric:tabular-nums}button:hover{box-shadow:0 3px 6px #17362d25}#bars .line{font-weight:600}#bars span{font-weight:450}#locked{max-width:520px;margin:6vh auto}#locked h1{margin:6px 0 18px}#problem:empty{display:none}
+</style>
+<main><header><a href="/">glim</a><small>KICKSTARTER &nbsp; / &nbsp; PRIVATE</small><button hidden id="lock">Lock</button></header>
+<form id="locked" method="post"><h1>Waitlist dashboard</h1><label for="key">Admin key</label><input id="key" required type=password autocomplete=off spellcheck=false><button class=primary>View signups →</button><p>Use GLIM_EXPORT_KEY from the Glim service in Railway. This page locks after 15 minutes of inactivity or when reloaded.</p></form>
+<p id="problem" role=alert></p>
+<div hidden id="report">
+<div class=line><h1>Launch waitlist</h1><button id="refresh">Refresh</button></div>
+<small id="update" role=status></small>
+<section class=numbers><div>Signups<b id="total"></b></div><div>Last 7 days<b id="recent"></b></div><div>Chose a color<b id="picked"></b></div></section>
+<section><h2>Color preferences</h2><div id="bars"></div><small>Percentages include all signups. The first signup for each email counts.</small></section>
+<section><div class=line><h2>Subscriber list</h2><button class=primary id="csv">Download CSV ↓</button></div><p>Includes email, color, signup time in UTC and consent version. Keep this file private. Signups cover the Kickstarter launch email only.</p></section>
+</div></main><script src="/admin.js"></script></html>

@@ -68,6 +68,21 @@ const server=createServer(async(req,res)=>{
    add.run(email,color)
    return end(204)
   }
+  if(url==='/api/summary'){
+   if(!authorized(req))return end(401)
+   if(req.method!=='GET')return end(405)
+   const counts=db.prepare(`SELECT color, count(*) as n,
+      sum(joined>=strftime('%Y-%m-%dT%H:%M:%SZ','now','-7 days')) as recent
+      FROM signups GROUP BY color`).all()
+   const colors={Mint:0,Berry:0,Cloud:0,Unspecified:0}
+   let total=0,recent=0
+   for(const r of counts){
+     total+=r.n;recent+=r.recent
+     colors[r.color||'Unspecified']=r.n
+   }
+   res.writeHead(200,{'Content-Type':'application/json'})
+   return res.end(JSON.stringify({total,recent,colors}))
+  }
   if(url==='/api/list'){
    if(!authorized(req))return end(401)
    if(req.method==='DELETE'){
@@ -83,12 +98,17 @@ const server=createServer(async(req,res)=>{
   }
   if(!['GET','HEAD'].includes(req.method))return end(405)
   if(url==='/')url='/index.html'
+  if(['/admin','/admin/','/admin.html'].includes(url)){
+    url='/admin.html'
+    res.setHeader('X-Robots-Tag','noindex, nofollow')
+    res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+  }
   if(['/classic','/play','/index'].includes(url))url+='.html'
   if(!/^\/[\w-]+\.(html|png|webp|js|wasm)$/.test(url))return end(404)
   const path=join(process.env.PUBLIC_DIR||'public',url)
   const stat=statSync(path,{throwIfNoEntry:false})
   if(!stat?.isFile())return end(404)
-  res.writeHead(200,{'Content-Type':formats[url.split('.').pop()],'Content-Length':stat.size,'Cache-Control':url.endsWith('.html')?'no-cache':'public, max-age=3600'})
+  res.writeHead(200,{'Content-Type':formats[url.split('.').pop()],'Content-Length':stat.size,'Cache-Control':url==='/admin.html'?'no-store':url.endsWith('.html')?'no-cache':'public, max-age=3600'})
   if(req.method==='HEAD')return res.end()
   createReadStream(path).on('error',()=>res.destroy()).pipe(res)
  }catch{if(!res.headersSent)end(503);else res.destroy()}
