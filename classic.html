@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glim: a pocket pet that wants to see your world</title>
-<meta name="description" content="Glim is a tiny pocket pet with a camera. It asks to see one thing a day, reacts, remembers and grows. A prototype in development in Austin, Texas.">
-<meta property="og:title" content="Glim: a pocket pet that wants to see your world">
+<title>Glim firmware demo</title>
+<meta name="description" content="Play with Glim's real firmware in your browser: the same code that runs on the device, in the current Rev 4 shell.">
+<meta property="og:title" content="Glim firmware demo">
 <meta property="og:description" content="A tiny pocket pet with a camera. It asks to see one thing a day, reacts, remembers and grows.">
-<meta property="og:image" content="hero.webp">
+<meta property="og:image" content="pebble.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='2' width='20' height='28' rx='6' fill='%239ad8c8'/%3E%3Crect x='10' y='6' width='12' height='12' rx='2' fill='%231f2a28'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,128 +188,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 </head>
 <body>
 <nav id="nav"><div class="wrap">
-  <a class="word" href="#top"><i></i>glim</a>
-  <ul><li><a href="#how">How it works</a></li><li><a href="#characters">Characters</a></li><li><a href="#colours">Colours</a></li><li><a href="#try">Try it</a></li><li><a href="#specs">Inside</a></li></ul>
+  <a class="word" href="/"><i></i>glim</a>
+  <ul><li><a href="/">Home</a></li><li><a href="#try">Try it</a></li><li><a href="#specs">Inside</a></li><li><a href="/#waitlist">Waitlist</a></li></ul>
   <span class="pill">Prototype</span>
 </div></nav>
 
 <main id="top">
-<div class="wrap hero">
-  <div>
-    <p class="mono kicker">A pocket pet with a camera</p>
-    <h1>A tiny pet that wants to <em>see your world.</em></h1>
-    <p class="lead">Talk to it. Show it things. Ask it what it sees. Glim asks to see one thing a day, remembers everything you share, and grows into a character all its own.</p>
-    <div class="cta"><a class="btn solid" href="#try">Try it in your browser</a><a class="btn" href="#how">See how it works</a></div>
-  </div>
-  <figure>
-    <img src="hero.webp" width="1200" height="1200" alt="Glim in mint: a small rounded handheld with a colour screen showing a pixel pet and one large button" fetchpriority="high">
-    <div class="bubble" aria-hidden="true">Red! Like a giant berry. I love it.</div>
-  </figure>
-</div>
-
-<section style="padding-top:24px">
-  <div class="wrap size">
-    <div>
-      <p class="mono kicker">How small</p>
-      <p class="big">64 × 33 × 26 mm</p>
-      <p class="intro" style="margin-bottom:0">About as long as an AirPods Pro case, but narrower and a little thicker. It clips to your keys or bag with the loop on top.</p>
-      <div class="facts">
-        <div><b>2.5 × 1.3 in</b><span>front, about 1 in deep</span></div>
-        <div><b>about 40 g</b><span>estimate, with battery</span></div>
-        <div><b>1.14 in</b><span>colour screen</span></div>
-      </div>
-    </div>
-    <figure style="margin:0">
-      <svg viewBox="0 0 226 92" role="img" aria-label="To scale: Glim's front, 33 by 64 millimetres, beside an AirPods Pro 2 case, 60.6 by 45.2 millimetres, and a credit card, 85.6 by 54 millimetres">
-        <g font-family="IBM Plex Mono, monospace" font-size="4.2" fill="#5c6966" text-anchor="middle">
-          <rect x="6" y="8" width="33" height="64" rx="7" fill="#9ad8c8"/><rect x="14.5" y="17.7" width="16" height="27.5" rx="2" fill="#1f2a28"/><rect x="16" y="19" width="13" height="25" rx="1" fill="#faf6ee"/>
-          <rect x="17" y="49" width="11" height="6" rx="3" fill="#25232f"/><circle cx="12" cy="6" r="2.6" fill="none" stroke="#6fb8a6" stroke-width="1"/>
-          <text x="22.5" y="82">Glim</text>
-          <rect x="52" y="26.8" width="60.6" height="45.2" rx="13" fill="#ffffff" stroke="#ddd6c8"/><text x="82.3" y="82">AirPods Pro 2 case</text>
-          <rect x="126" y="18" width="85.6" height="54" rx="3.2" fill="#e9e3d6" stroke="#ddd6c8"/><text x="168.8" y="82">credit card</text>
-        </g>
-      </svg>
-      <figcaption class="small">Drawn to scale, front view. Case size from Apple's published specs.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="how" style="padding-top:40px">
+<section id="try" style="padding-top:40px">
   <div class="wrap">
-    <p class="mono kicker">Show and tell</p>
-    <h2>One small thing a day.</h2>
-    <p class="intro">Each morning Glim asks to see something: something red, something older than you, something soft. Every screen on this page is drawn by Glim's real firmware.</p>
-    <div class="screens">
-      <div class="screen"><div class="lcd"><img src="s_prompt.png" width="135" height="240" alt="Glim's screen: Morning! Show me something older than you!"></div><span class="step">01</span><b>It asks.</b><span>A new prompt every morning. Answer days in a row to build a streak.</span></div>
-      <div class="screen"><div class="lcd"><img src="s_photo.png" width="135" height="240" alt="Glim's screen showing a photo of a red apple and the reply: An apple! Red and round. Is it for me?"></div><span class="step">02</span><b>You show it.</b><span>Point the camera on the back and take a photo. Glim decides if it counts and tells you what it thinks.</span></div>
-      <div class="screen"><div class="lcd"><img src="s_chat.png" width="135" height="240" alt="Glim's screen replying: Tea! I will remember that. Hot or iced?"></div><span class="step">03</span><b>It remembers.</b><span>Your name, your favourite things, everything you've shown it. It brings them up later.</span></div>
-      <div class="screen"><div class="lcd"><img src="s_menu.png" width="135" height="240" alt="Glim's menu screen with icons for feed, play, show, sleep, talk, diary and album"></div><span class="step">04</span><b>You care for it.</b><span>Feed it, play the hand game, put it to bed, read its diary.</span></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="feats">
-      <div class="feat"><div class="media"><img src="talk.webp" width="760" height="976" alt="Glim's screen showing Listening, let go of B when you're done" loading="lazy"></div>
-        <div class="txt"><span class="tag">Talk</span><h3>Hold B and just ask.</h3><p>Hold the top button, say anything, let go. Glim answers on its screen, in its own personality, and chirps through its little speaker. Tell it to remember something and it will.</p></div></div>
-      <div class="feat"><div class="media"><img src="ask.webp" width="760" height="976" alt="Glim showing a photo of an apple with its reply" loading="lazy"></div>
-        <div class="txt"><span class="tag">See</span><h3>Show it anything. Ask about it.</h3><p>Snap a photo with the camera on the back and Glim reacts to it. Ask "what is this?" or "is this ripe?" and it answers about what it saw, not just the daily prompt.</p></div></div>
-      <div class="feat"><div class="media"><div class="lcdmini"><img src="s_album.png" width="135" height="240" alt="Glim's album: a photo of a red apple, day 14, something red" loading="lazy"></div><div class="lcdmini"><img src="s_diary.png" width="135" height="240" alt="Glim's diary: Ate 1 berry. My person showed me a houseplant. Best thing all day." loading="lazy"></div></div>
-        <div class="txt"><span class="tag">Remember</span><h3>Look back at everything you shared.</h3><p>The album keeps a tiny copy of every photo you showed it, with the day and the prompt. Each night Glim writes a line in its diary. Its memories go into every reply.</p></div></div>
-      <div class="feat"><div class="media"><div class="share"><div class="hdr"><i></i>Glim asked: show me something red</div><img src="s_photo.png" alt="The photo of a red apple from Glim's screen"><p><b>Glim:</b> An apple! Red and round. Is it for me?</p></div></div>
-        <div class="txt"><span class="tag soon">Planned</span><h3>Share its prompts with friends.</h3><p>Glim's daily ask and your answer become a card you can post to Instagram or send to friends. Friends answer the same prompt for their own Glims, and every Glim remembers what it was shown.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="characters">
-  <div class="wrap">
-    <p class="mono kicker">Characters</p>
-    <h2>Every Glim hatches different.</h2>
-    <p class="intro">Each one hatches with its own name, look, favourite thing and personality. The personality changes how it talks, and even how fast it gets hungry, sleepy or bored.</p>
-    <div class="chars">
-      <div class="char"><div class="lcd"><img src="s_p0.png" width="135" height="240" alt="A teal Sunny Glim saying: Yay, you're back! Best day ever." loading="lazy"></div><b>Sunny</b><span>Cheerful, silly, delighted by everything. Loves puns.</span></div>
-      <div class="char"><div class="lcd"><img src="s_p1.png" width="135" height="240" alt="A coral Gremlin Glim saying: Fine. I'll sleep. But I'm not tired." loading="lazy"></div><b>Gremlin</b><span>Cheeky and dramatic. Always hungry. Secretly adores you.</span></div>
-      <div class="char"><div class="lcd"><img src="s_p2.png" width="135" height="240" alt="A pale Sage Glim saying: Welcome back. What did you notice today?" loading="lazy"></div><b>Sage</b><span>Calm and curious. Asks thoughtful questions.</span></div>
-      <div class="char"><div class="lcd"><img src="s_p3.png" width="135" height="240" alt="A lilac Dozy Glim saying: Mmm... hi... I was napping." loading="lazy"></div><b>Dozy</b><span>Soft and sleepy. Tires quickly, loves a nap.</span></div>
-      <div class="char"><div class="lcd"><img src="s_p4.png" width="135" height="240" alt="A green Scout Glim saying: Where did you go? Take me next time!" loading="lazy"></div><b>Scout</b><span>Bold explorer. Gets bored fast, wants to see the world.</span></div>
-      <div class="char"><div class="lcd"><img src="s_p5.png" width="135" height="240" alt="A blue Poet Glim saying: A berry round and red, now in my tummy instead." loading="lazy"></div><b>Poet</b><span>Dreamy and gentle. Sometimes speaks in tiny rhymes.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="colours" style="padding-top:20px">
-  <div class="wrap">
-    <p class="mono kicker">Colours</p>
-    <h2>Four shells. Endless pets.</h2>
-    <p class="intro">Pick a shell colour. The pet inside rolls its own colours, body, head, eyes and markings, so no two are alike.</p>
-    <div class="cols">
-      <figure><img src="col_mint.webp" width="700" height="893" alt="Glim in a mint shell with a teal Sunny pet saying: Yay, you're back! Best day ever." loading="lazy"><figcaption><b>Mint</b> · with a Sunny pet</figcaption></figure>
-      <figure><img src="col_honey.webp" width="700" height="892" alt="Glim in a honey shell with a coral Gremlin pet" loading="lazy"><figcaption><b>Honey</b> · with a Gremlin</figcaption></figure>
-      <figure><img src="col_lilac.webp" width="700" height="892" alt="Glim in a lilac shell with a blue Poet pet" loading="lazy"><figcaption><b>Lilac</b> · with a Poet</figcaption></figure>
-      <figure><img src="col_graphite.webp" width="700" height="893" alt="Glim in a graphite shell with a green Scout pet" loading="lazy"><figcaption><b>Graphite</b> · with a Scout</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="dark" id="photos">
-  <div class="wrap">
-    <p class="mono kicker">Photos</p>
-    <h2>Small enough to forget it's there.</h2>
-    <p class="intro">A camera and light on the back, a speaker grille, a loop for your keys. Two buttons and a power switch. No touchscreen, no apps to open.</p>
-    <div class="gallery">
-      <figure class="shot"><img src="back.webp" width="800" height="1016" alt="The back of Glim: a round camera lens near the top, a small light, and a speaker grille" loading="lazy"><figcaption>Camera and speaker</figcaption></figure>
-      <figure class="shot"><img src="left.webp" width="800" height="1036" alt="Glim from the left side, showing its depth and the slide power switch" loading="lazy"><figcaption>Power switch</figcaption></figure>
-      <figure class="shot wide"><img src="exploded.webp" width="991" height="948" alt="An exploded view of Glim: front shell, screen, battery, main board with camera, speaker and back shell" loading="lazy"><figcaption>What's inside</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="try">
-  <div class="wrap">
-    <p class="mono kicker">Try it</p>
-    <h2>Meet a Glim right here.</h2>
+    <p class="mono kicker">Real firmware demo</p>
+    <h1 style="font-size:clamp(34px,5vw,56px);margin:0 0 12px">Meet a Glim right here.</h1>
     <p class="intro">This is Glim&rsquo;s real firmware, the same code that runs on the device, compiled for your browser and shown in the Rev 4 shell. In this demo its brain stays offline: it uses its built-in lines, and the buttons stand in for the camera.</p>
     <div class="demo">
       <div class="dev" id="dev">
@@ -343,22 +231,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
     </div>
   </div>
 </section>
-
 <section id="specs">
   <div class="wrap specs">
     <div>
       <p class="mono kicker">Inside</p>
       <h2>Real parts, made to fit a pocket.</h2>
-      <p class="intro" style="margin-bottom:0">Glim runs on a thumb-sized ESP32-S3 board with its own camera and microphone. The thinking happens in the cloud, reached over Wi-Fi or your phone, so the hardware stays small and the battery lasts. When there's no signal it still plays, with lines of its own.</p>
+      <p class="intro" style="margin-bottom:0">Glim runs on an ESP32-S3 with its own camera and microphone. The thinking happens in the cloud over Wi-Fi, so the hardware stays small. With no signal it still plays, with lines of its own.</p>
     </div>
     <dl>
-      <dt>Size</dt><dd>64 × 33 × 26 mm, about 40 g (estimate)</dd>
-      <dt>Screen</dt><dd>1.14 in colour, 240 × 135 pixels</dd>
-      <dt>Sees and hears</dt><dd>Camera on the back, built-in microphone</dd>
+      <dt>Size</dt><dd>62 × 48 × 22 mm, about 45 g (first build, estimate)</dd>
+      <dt>Screen</dt><dd>1.14 in color, 240 × 135 pixels</dd>
+      <dt>Sees and hears</dt><dd>Camera at the top of the back, built-in microphone</dd>
       <dt>Talks</dt><dd>Small speaker with its own amplifier</dd>
-      <dt>Connects</dt><dd>Wi-Fi, or Bluetooth through your phone</dd>
+      <dt>Connects</dt><dd>Wi-Fi</dd>
       <dt>Battery</dt><dd>500 mAh, charges over USB-C, sleeps when idle</dd>
-      <dt>Controls</dt><dd>Two buttons and a slide power switch</dd>
+      <dt>Controls</dt><dd>A on the front, the shutter (B) on the top edge, a slide power switch</dd>
     </dl>
   </div>
 </section>
@@ -369,13 +256,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
       <div>
         <p class="mono kicker" style="color:#21423b">Where it's at</p>
         <h2>Glim is a prototype.</h2>
-        <p>It isn't for sale. The firmware runs, in the demo above. The parts are ordered, and the first hand-built units come together in early 2027, then go into a few friends' pockets for two weeks of real use.</p>
+        <p>It isn't for sale yet. The firmware runs, in the demo above. Parts are ordered, the first hand-built units come together in early 2027, and a Kickstarter is planned once a working unit is filmed.</p>
       </div>
       <ol class="timeline">
         <li class="done"><span class="mono">Dec 2026</span>Design, firmware, parts ordered</li>
-        <li><span class="mono">Feb 2027</span>Boards arrive, breadboard build</li>
-        <li><span class="mono">Spring</span>Printed shell, two weeks with friends</li>
-        <li><span class="mono">Later</span>Phone app and sharing</li>
+        <li><span class="mono">Feb 2027</span>Breadboard build, printed shells</li>
+        <li><span class="mono">Spring</span>Factory quotes, video</li>
+        <li><span class="mono">June</span>Kickstarter</li>
       </ol>
     </div>
   </div>
@@ -384,7 +271,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 
 <footer><div class="wrap">
   <span><b>glim</b> · Made in Austin, Texas</span>
-  <span>Product images are renders of the prototype design. Screens are drawn by Glim's firmware.</span>
+  <span>The device in the demo is drawn in the current shell. Its screen is drawn by Glim's firmware.</span>
 </div></footer>
 
 <script src="firmware.js"></script>

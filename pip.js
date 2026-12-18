@@ -115,8 +115,8 @@ const faq=[
  ['Camera',/camera|snapshot|photo|picture|lens|shutter|pixel|video|resolution|image/,'A opens the viewfinder. Tap A again to take a photo. The bench firmware targets 640 × 480 JPEGs and keeps the last 18 across all pets. We still need real camera tests.','#camera','Try the shutter'],
  ['When can I buy?',/when|release|ship|deliver|order|available|launch|kickstarter|waitlist|buy|date|reserve|join|email/,'No launch or shipping date yet. Leave your email for the Kickstarter launch. You can choose a color without committing to buy.','#waitlist','Sign up'],
  ['Meet the pets',/color|colour|mint|berry|cloud|fig|mochi|pip|pet|shell|personality|character|honey|night|clear/,'I’m Glim! Mint, Berry and Cloud are the first color ideas. All six pets can live in any shell. Your pick helps us decide what to make.','#colours','See the colors'],
- ['Memories',/memory|memories|remember|scrapbook|album|friend|diary|recogn|save|storag/,'Try Bonfire, then Next day, Shuffle and Friends. The demo connects those photos using the same label. It doesn’t recognize faces.','play.html','Make a scrapbook'],
- ['Privacy',/privacy|data|private|delete|secure|consent/,'Questions here stay in this tab. The simulator keeps its photos in your browser. The separate waitlist stores your email and optional color for launch.','#waitlist','Waitlist details'],
+ ['Memories',/memory|memories|remember|scrapbook|album|friend|diary|recogn|save|storag/,'Glim remembers the friends you name in photos, and gets excited when it sees them again. It never recognizes faces: it only knows the names you tell it.','classic.html#try','Try it in the demo'],
+ ['Privacy',/privacy|data|private|delete|secure|consent/,'Questions here stay in this tab. The demo keeps its pet in your browser. The separate waitlist stores your email and optional color for launch.','#waitlist','Waitlist details'],
  ['How it works',/wifi|wi-fi|talk|app|phone|ai\b|power|batter|usb|offline|voice|charg|model|subscription|work|what is glim|what does|prototype|test|real/,'Glim is a pocket camera with a little pet. The first build uses USB power. Optional AI runs through a computer companion. Wireless use, battery life and final service pricing aren’t settled.','#inside','Prototype status']
 ]
 const answer=$('#answer'),field=$('#qa input')
@@ -135,7 +135,7 @@ $('#qa form').onsubmit=e=>{e.preventDefault();const text=field.value.trim().toLo
 $('#snap').onclick=()=>{
  const taken=$('#camera').classList.toggle('taken')
  $('#snap').textContent=taken?'Back to the camera':'Try the shutter'
- $('#prompt').textContent=taken?'“Is that a marshmallow or a meteorite? I’m saving this one.” — Glim, day one':'Glim asks, “Show me something that made you laugh.” Point Glim at your friends and press the yellow button.'
+ $('#prompt').textContent=taken?'“Is that a marshmallow or a meteorite? I’m saving this one.” — Glim, day one':'Glim asks, “Show me something that made you laugh.” Point Glim at your friends and press the shutter on top.'
  $('#camera .snap').setAttribute('aria-hidden',String(!taken))
 }
 })()
