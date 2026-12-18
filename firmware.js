@@ -20,6 +20,7 @@ async function loadGlimFirmware(bytes, board){
     present: (p, w, h) => board.present(new Uint16Array(mem.buffer, p, w * h), w, h),
     ask_chat: (id, a, b) => board.askChat(id, str(a), str(b)),
     ask_see: (id, a, b) => board.askSee(id, str(a), str(b)),
+    ask_look: (id, a, b) => (board.askLook ? board.askLook(id, str(a), str(b)) : board.askChat(id, str(a), str(b))),
     camera: () => board.camera(),
     speak: p => board.speak(str(p)),
     save: (nm, p, n) => board.save(str(nm), u8().slice(p, p + n)) ? 1 : 0,
@@ -43,3 +44,4 @@ async function loadGlimFirmware(bytes, board){
     state: () => JSON.parse(str(ex.state())),
   };
 }
+if (typeof module !== 'undefined') module.exports = { loadGlimFirmware };
