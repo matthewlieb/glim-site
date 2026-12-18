@@ -257,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
         <div class="txt"><span class="tag">See</span><h3>Show it anything. Ask about it.</h3><p>Snap a photo with the camera on the back and Glim reacts to it. Ask "what is this?" or "is this ripe?" and it answers about what it saw, not just the daily prompt.</p></div></div>
       <div class="feat"><div class="media"><div class="lcdmini"><img src="s_album.png" width="135" height="240" alt="Glim's album: a photo of a red apple, day 14, something red" loading="lazy"></div><div class="lcdmini"><img src="s_diary.png" width="135" height="240" alt="Glim's diary: Ate 1 berry. My person showed me a houseplant. Best thing all day." loading="lazy"></div></div>
         <div class="txt"><span class="tag">Remember</span><h3>Look back at everything you shared.</h3><p>The album keeps a tiny copy of every photo you showed it, with the day and the prompt. Each night Glim writes a line in its diary. Its memories go into every reply.</p></div></div>
-      <div class="feat"><div class="media"><div class="share"><div class="hdr"><i></i>Pip asked: show me something red</div><img src="s_photo.png" alt="The photo of a red apple from Glim's screen"><p><b>Pip:</b> An apple! Red and round. Is it for me?</p></div></div>
+      <div class="feat"><div class="media"><div class="share"><div class="hdr"><i></i>Glim asked: show me something red</div><img src="s_photo.png" alt="The photo of a red apple from Glim's screen"><p><b>Glim:</b> An apple! Red and round. Is it for me?</p></div></div>
         <div class="txt"><span class="tag soon">Planned</span><h3>Share its prompts with friends.</h3><p>Glim's daily ask and your answer become a card you can post to Instagram or send to friends. Friends answer the same prompt for their own Glims, and every Glim remembers what it was shown.</p></div></div>
     </div>
   </div>
@@ -324,8 +324,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
         <div class="card"><h3 id="d-quest">Today's prompt</h3><p class="small" style="margin-top:0">Point the camera at:</p><div class="row" id="d-opts"></div></div>
         <div class="card"><h3>Say something</h3>
           <form id="d-say"><input type="text" id="d-msg" maxlength="140" placeholder="my name is Sam" autocomplete="off"><button class="chip solid">Say</button></form>
-          <div class="row" style="margin-top:12px"><button class="chip" id="d-clap">Clap</button><button class="chip" id="d-peek">Cover the lens</button></div>
-          <p class="small">A opens the menu and selects. B opens talk and moves to the next choice. Keys: A, B, C to clap, P for peekaboo. Try <em>remember that I like tea</em>, then <em>what do you remember?</em></p></div>
+          <div class="row" style="margin-top:12px"><button class="chip" id="d-clap">Clap</button><button class="chip" id="d-peek">Cover the lens</button><button class="chip" id="d-friends">Photo with friends</button><button class="chip" id="d-month">Skip a month</button></div>
+          <p class="small">A opens the menu and selects. B opens talk and moves to the next choice. Keys: A, B, C to clap, P for peekaboo. Try <em>remember that I like tea</em>, then <em>what do you remember?</em> Or take a photo with friends, say their names, skip a month and do it again.</p></div>
       </div>
     </div>
   </div>
@@ -425,7 +425,7 @@ window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   fw.begin(); fw.setSleep(false); if (first) fw.grow();
   const press = k => fw.press(k), cap = t => t[0].toUpperCase() + t.slice(1), esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   $('d-a').addEventListener('click', () => press('a')); $('d-b').addEventListener('click', () => press('b'));
-  $('d-clap').addEventListener('click', () => press('clap')); $('d-peek').addEventListener('click', () => press('peek'));
+  $('d-clap').addEventListener('click', () => press('clap')); $('d-friends').addEventListener('click', () => fw.people(2)); $('d-month').addEventListener('click', () => fw.days(30)); $('d-peek').addEventListener('click', () => press('peek'));
   $('d-hatch').addEventListener('click', () => { fw.newCharacter(); fw.say('Hello! I just hatched.'); });
   $('d-say').addEventListener('submit', e => { e.preventDefault(); const t = $('d-msg').value.trim(); if (t) fw.heard(t); $('d-msg').value = ''; });
   $('d-opts').addEventListener('click', e => { const o = e.target.dataset ? e.target.dataset.opt : null; if (o == null) return; if (o === 'swap') fw.swap(); else if (o === 'day') fw.nextDay(); else fw.preset(+o); });

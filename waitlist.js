@@ -9,7 +9,7 @@ let color = ''
 choices.forEach((btn,i)=>btn.addEventListener('click',()=>{
   color = color===btn.dataset.color ? '' : btn.dataset.color
   choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===color)))
-  const pet = ['Pip','Fig','Mochi'][i]
+  const pet = ['Glim','Fig','Mochi'][i]
   photo.classList.toggle('show',!!color)
   photo.style.setProperty('--shift',(-100*i/3)+'%')
   product.src=color?'trio.png':original.src

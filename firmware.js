@@ -35,11 +35,11 @@ async function loadGlimFirmware(bytes, board){
     photo: () => ex.photo(),
     snapshot: (rgb565, w, h) => { const p = ex.alloc(rgb565.length * 2); new Uint16Array(mem.buffer, p, rgb565.length).set(rgb565); ex.snapshot(p, w, h); ex.release(p); },
     reply: (id, t) => withStr(p => ex.reply(id, p), t),
-    seen: (id, ok, match, thing, line) => withStr((a, b) => ex.seen(id, ok ? 1 : 0, match ? 1 : 0, a, b), thing, line),
+    seen: (id, ok, match, thing, line, people = 0) => withStr((a, b) => ex.seen(id, ok ? 1 : 0, match ? 1 : 0, a, b, people | 0), thing, line),
     setLandscape: on => ex.set_landscape(on ? 1 : 0), setSleep: on => ex.set_sleep(on ? 1 : 0), setSpeed: x => ex.set_speed(x),
     setLook: (f, v) => ex.set_look(f, v), randomLook: () => ex.random_look(), newCharacter: () => ex.new_character(), setPersonality: p => ex.set_personality(p),
     grow: () => ex.bench_grow(), skip: m => ex.bench_skip(m), nextDay: () => ex.bench_next_day(), swap: () => ex.bench_swap(), say: t => withStr(p => ex.bench_say(p), t), listening: on => ex.set_listening(on ? 1 : 0),
-    setup: () => ex.bench_setup(), preset: k => ex.bench_preset(k), reset: () => ex.reset(), saveNow: () => ex.save_now(),
+    setup: () => ex.bench_setup(), preset: k => ex.bench_preset(k), people: n => ex.bench_people(n), days: n => ex.bench_days(n), reset: () => ex.reset(), saveNow: () => ex.save_now(),
     state: () => JSON.parse(str(ex.state())),
   };
 }
