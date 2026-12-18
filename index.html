@@ -191,20 +191,74 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 <style>
 body{background:#fcf8ef}nav .wrap{gap:12px}.hero{grid-template-columns:0.85fr 1.15fr;gap:34px;padding:54px 28px}.hero h1{font-size:clamp(45px,5.5vw,78px)}.hero p.lead{font-size:19px}.wrap figure{margin:0}.wideimg{border-radius:24px;width:100%;height:auto}.caps,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;margin:18px 0 36px}.caps span{display:block;font-size:15px}.caps b{font:800 24px var(--display)}.steps{text-align:left}.steps article{border-top:2px solid;padding-top:20px}.steps h3{font:800 26px var(--display)}section{padding:52px 0}#how{background:#e3efe0}#how h2{max-width:870px}summary{cursor:pointer;font-weight:600;padding:14px 0}section p{max-width:680px}#colours img{margin-top:24px}.fine{font-size:14px;color:#576762}footer{padding:26px 0}.caption{padding-top:10px;font-size:13px;color:#645d50}.pixel{width:64px;image-rendering:pixelated}
 @media(max-width:820px){.hero,.steps{grid-template-columns:1fr}.hero{padding:32px 20px;gap:20px}.hero figure{order:-1}.caps{gap:5px}.caps b{font-size:18px}.caps span{font-size:13px}.hero h1{margin-top:8px}.btn{padding:14px}.hero p.lead{font-size:17px}section{padding:32px 0}nav ul{display:none}}
+
+#waitlist,section{scroll-margin-top:84px}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);padding-block:45px}
+.hero h1{font-size:clamp(46px,5vw,68px);text-wrap:balance}
+.hero p.lead{font-size:18px;line-height:1.45;margin-bottom:21px}
+nav .btn{padding:12px 20px;margin-left:auto}
+#waitlist{border-top:1px solid var(--line);padding-top:19px}
+.offer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:800 24px/1.1 var(--display);letter-spacing:-.6px}
+.offer strong{font:800 19px var(--display);letter-spacing:-.4px;background:#fadd80;padding:5px 12px;border-radius:10px;transform:rotate(-2deg)}
+#waitlist .fine{font-size:14px;line-height:1.45;margin:9px 0 16px}
+#waitlist fieldset{padding:0;border:0;margin:0 0 14px;min-width:0}
+#waitlist legend{padding:0;font-size:14px;font-weight:600;margin-bottom:8px}
+#waitlist legend span{font-weight:400;color:#59635c}
+.choices,.join{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.choices button{cursor:pointer;border:1px solid #d1ccbf;border-radius:14px;display:flex;align-items:center;gap:8px;font:600 15px var(--sans);background:#fffaf1;color:var(--ink);padding:9px 14px;min-height:44px}
+.choices i{width:22px;height:22px;display:block;border-radius:50%;background:var(--chip);box-shadow:inset 0 -3px 3px #0002,inset 0 2px 3px #fff6;border:1px solid #0001}
+.choices button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:#fff}
+.choices button[aria-pressed=true] i:before{content:'✓';display:block;text-align:center;font-weight:bold}
+.join input{min-width:0;flex:1 1 185px;font:16px var(--sans);color:var(--ink);padding:13px 18px;background:white;border:1px solid #b8b4a8;border-radius:28px;height:51px}
+.join .btn{cursor:pointer;justify-content:center;min-height:51px}
+#waitlist .policy{font-size:13px;color:#54625f;margin:10px 0 0;line-height:1.5}
+#problem{color:#982a19;font-size:15px;font-weight:600;margin:5px 0}
+#joined{margin-top:16px;padding:18px;background:#dfeede;border-radius:16px}
+#joined h3{font:800 24px var(--display);margin:0}
+#joined p{margin:6px 0;font-size:16px}
+#photo{aspect-ratio:1.5;overflow:hidden;border-radius:24px;background:#ffe5ce}
+#photo img{width:100%;height:100%;object-fit:cover;border-radius:0}
+#photo.show img{width:300%;max-width:none;object-fit:contain;transform:translateX(var(--shift))}
+#photo.show{width:66.66667%;aspect-ratio:1;margin:auto}
+#waitlist [hidden]{display:none!important}.trap{position:absolute;left:-10000px}
+.hero figure{min-width:0}.hero .caption{font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #2c796a;outline-offset:3px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;max-width:590px;padding:20px 20px 32px;gap:17px}.hero h1{font-size:clamp(36px,9vw,50px);margin:10px 0}.hero p.lead{font-size:16px;margin-bottom:16px}.hero .caption{font-size:12px}.offer{font-size:22px}.offer strong{font-size:16px}.choices button{padding:8px 10px}.hero figure{order:-1}nav .wrap{padding:0 18px}}
+@media(max-width:470px){.join .btn{width:100%}.choices button{font-size:14px;flex:1;justify-content:center;gap:5px;padding-inline:5px}.offer{gap:8px;font-size:20px}.hero .kicker{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<nav id="nav"><div class="wrap"><a class="word" href="#top"><i></i>glim</a><ul><li><a href="#how">How it works</a></li><li><a href="#colours">Meet the pets</a></li><li><a href="#inside">Prototype</a></li></ul><a class="btn solid" href="play.html">Play with Glim ↗</a></div></nav>
+<nav id="nav"><div class="wrap"><a class="word" href="#top"><i></i>glim</a><ul><li><a href="#how">How it works</a></li><li><a href="#colours">Meet the pets</a></li><li><a href="play.html">Try the simulator</a></li></ul><a class="btn solid" href="#waitlist">Join the waitlist ↓</a></div></nav>
 <main id="top">
 <div class="wrap hero"><div><p class="mono kicker">A pocket camera with a pet inside</p><h1>A little life that <em>remembers yours.</em></h1>
-<p class="lead">This morning Pip asked to see something red. You found a front door, a strawberry and your best friend’s socks. Which one will make the scrapbook?</p>
-<div class="cta"><a class="btn solid" href="play.html">Try the simulator →</a><a class="btn" href="#colours">Meet the six</a></div></div>
-<figure><img src="pebble.png" width="1536" height="1024" alt="Mint Glim Pebble concept, showing Pip on the display and the raised cream camera ring on the other side"><figcaption class="caption">Glim Pebble · Front and back concept render · In development</figcaption></figure></div>
+<p class="lead">A tiny pet asks for a photo each day. Show it your world and watch your week turn into a scrapbook told in its own words.</p>
+<div id="waitlist">
+<div class="offer">Coming to Kickstarter <strong>$99 early bird</strong></div>
+<p class="fine">Join for free. We’ll email you when Glim launches. Early-bird rewards are limited, and signing up doesn’t reserve one.</p>
+<form id="signup" method="post" action="/api/waitlist">
+<fieldset><legend>Which color would you pick? <span>(optional)</span></legend>
+<div class="choices">
+<button type="button" aria-pressed="false" data-color="Mint"><i style="--chip:#9bd9b9"></i>Mint</button>
+<button type="button" aria-pressed="false" data-color="Berry"><i style="--chip:#fd635f"></i>Berry</button>
+<button type="button" aria-pressed="false" data-color="Cloud"><i style="--chip:#d8c7ee"></i>Cloud</button>
+</div></fieldset>
+<label class="trap" aria-hidden="true">Website<input name="website" autocomplete="off" tabindex="-1"></label>
+<div class="join"><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="Your email address" aria-label="Email address" required aria-describedby="privacy problem">
+<button class="btn solid" type="submit" disabled>Join waitlist →</button></div>
+<p id="problem" role="alert"></p>
+<p class="policy" id="privacy">By joining, you agree to receive Glim’s Kickstarter launch email. We’ll save your email and any color preference you choose.</p>
+<noscript>Enable JavaScript to join the waitlist.</noscript>
+</form>
+<div id="joined" hidden tabindex="-1" role="status"><h3>You’re on the list!</h3><p>Look out for Glim’s launch email. In the meantime, Pip wants to meet you.</p><a href="play.html">Play with Glim →</a></div>
+</div></div>
+<figure><div id="photo"><img id="product" src="pebble.png" width="1536" height="1024" alt="Mint Glim Pebble concept showing Pip and the camera lens"></div><figcaption class="caption" aria-live="polite" id="preview-label">Glim Pebble · Front and back concept render · In development</figcaption></figure></div>
+<script src="waitlist.js" defer></script>
 <section id="how"><div class="wrap"><p class="mono">Two days with Pip</p><h2>“WAIT. THE FIRE PEOPLE!!”</h2>
 <div class="steps"><article><h3>01 &nbsp; The invitation</h3>“Show me something that makes you happy.” You snap your friends around a bonfire. Pip asks if you can keep them.</article><article><h3>02 &nbsp; The reunion</h3>The next morning you see the same friends. Give both pictures the label “friends” and Pip remembers your night by the fire.</article><article><h3>03 &nbsp; The keepsake</h3>Open the scrapbook. There’s the campfire, the reunion and a story in Pip’s own words. Print the page to keep it.</article></div>
 <a class="btn solid" href="play.html">Start with Bonfire →</a><p class="fine">In the simulator, choose Bonfire, then Next day, Shuffle and Friends. Scripted replies use labels. Your photos stay in this browser.</p></div></section>
 <section id="colours"><div class="wrap"><p class="mono kicker">First collection · Color studies</p><h2>Who’s coming with you?</h2><p>Mint, Berry and Cloud are our first picks. Every personality can live in any shell.</p>
 <img class="wideimg" src="trio.png" width="2172" height="724" alt="Mint with Pip in a meadow, Berry with Fig at sunset, Cloud with Mochi under the moon">
 <div class="caps"><div><b>Mint · Pip</b><span>Finds joy in tiny things</span></div><div><b>Berry · Fig</b><span>Collects trouble</span></div><div><b>Cloud · Mochi</b><span>Always five minutes from a nap</span></div></div>
-<details><summary>From the sketchbook &nbsp; + &nbsp; Honey, Night and Clear</summary>
+<p><a href="#waitlist" class="btn solid">Join the Kickstarter waitlist →</a></p><details><summary>From the sketchbook &nbsp; + &nbsp; Honey, Night and Clear</summary>
 <img class="wideimg" src="studio.png" width="2172" height="724" alt="Honey with Moss in glasses, Night with Fern in the forest, Clear with Blue at sea">
 <div class="caps"><div><b>Honey · Moss</b><span>Looks twice</span></div><div><b>Night · Fern</b><span>Packs a tiny compass</span></div><div><b>Clear · Blue</b><span>Writes poems about the sea</span></div></div></details>
 <p class="fine">All product pictures are AI-generated design studies. Shells, screen art and finishes may change.</p></div></section>
